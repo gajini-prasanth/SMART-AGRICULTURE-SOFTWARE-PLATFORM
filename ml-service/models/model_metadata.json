@@ -1,0 +1,36 @@
+{
+  "model_name": "crop_disease_classifier",
+  "version": "2.0.0",
+  "image_size": 128,
+  "feature_dimension": 59,
+  "supported_crops": [
+    "Cotton",
+    "Potato",
+    "Rice",
+    "Tomato",
+    "Wheat"
+  ],
+  "classes": [
+    "Cotton___Cotton_Bacterial_Blight",
+    "Cotton___Cotton_Healthy",
+    "Potato___Potato_Healthy",
+    "Rice___Rice_Bacterial_Blight",
+    "Rice___Rice_Brown_Spot",
+    "Tomato___Tomato_Early_Blight",
+    "Tomato___Tomato_Healthy",
+    "Tomato___Tomato_Late_Blight",
+    "Wheat___Wheat_Yellow_Rust"
+  ],
+  "preprocessing": {
+    "color_space": "RGB, HSV, LAB",
+    "vegetation_indices": [
+      "ExG",
+      "ExR"
+    ],
+    "normalization": "StandardScaler"
+  },
+  "accuracy": {
+    "crop_identification": 100.0,
+    "disease_classification": 100.0
+  }
+}
