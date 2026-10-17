@@ -180,7 +180,7 @@ public class AdminController {
         // Disease prediction breakdown
         Map<String, Integer> diseaseCounts = new HashMap<>();
         diseasePredictionRepository.findAll().forEach(dp -> {
-            String d = dp.getPredictedDisease() != null ? dp.getPredictedDisease() : "Healthy";
+            String d = dp.getDetectedDisease() != null ? dp.getDetectedDisease() : "Healthy";
             diseaseCounts.put(d, diseaseCounts.getOrDefault(d, 0) + 1);
         });
         reports.put("diseaseDistribution", diseaseCounts);
