@@ -66,3 +66,21 @@ cd frontend
 npm run dev
 ```
 Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)** in your browser.
+
+## Production deployment (Docker Compose)
+
+This repository contains three services: React frontend, Spring Boot API, and Python ML inference. Deploy them together on a Docker-capable host.
+
+1. Provision a managed MySQL 8 database and create/import the existing `smart_agri_db` schema. The schema file contains destructive `DROP TABLE` statements, so back up existing data and do not rerun it against a populated database. For a fresh database only, inspect and run `database/schema.sql`.
+2. Copy `.env.example` to `.env` and fill in the managed MySQL host, database user/password, and a newly generated JWT secret.
+3. Start with `docker compose up -d --build`.
+4. Open the host URL. Nginx serves the frontend and proxies `/api/` requests to Spring Boot.
+
+The Spring Boot service uses `DDL_AUTO=validate` in production so Hibernate does not alter the schema. Confirm the schema matches the JPA entities before deployment. Uploaded disease images are stored in the Docker named volume `uploads`. Back up this volume separately.
+
+### Service requirements
+
+- Java 21 for the backend.
+- Python 3.11 for the pinned ML dependencies.
+- Node.js 22 for the frontend build.
+- MySQL 8 or compatible MySQL service.
