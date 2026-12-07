@@ -1,0 +1,41 @@
+services:
+  ml-service:
+    build: ./ml-service
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+    expose:
+      - "8000"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - ml-service
+    environment:
+      PORT: 8080
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ML_SERVICE_URL: http://ml-service:8000
+      DDL_AUTO: validate
+      UPLOAD_DIR: /app/uploads/diseases
+    volumes:
+      - uploads:/app/uploads
+    expose:
+      - "8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  uploads:
